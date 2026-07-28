@@ -1,156 +1,298 @@
+import { useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import {
-UploadCloud,
-FileText,
-CheckCircle,
-Loader
+  UploadCloud,
+  Loader,
 } from "lucide-react";
+import Markdown from "react-markdown";
 
 
-export default function Upload(){
+export default function Upload() {
 
+  const inputRef = useRef(null);
 
-return (
+  const [dragActive, setDragActive] = useState(false);
+  const [selectedFile, setSelectedFile] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [analysis, setAnalysis] = useState("");
 
-<div className="upload-page">
 
+  function handleFiles(files) {
 
-<div className="page-title">
+    const file = files?.[0];
 
-<h1>
-Upload your documents 📚
-</h1>
+    if (file) {
+      setSelectedFile(file);
+    }
 
-<p>
-Let AI summarize, explain and create quizzes from your files.
-</p>
+  }
 
-</div>
 
 
+  async function processFile() {
 
+    if (!selectedFile) return;
 
 
-<div className="upload-box">
+    setLoading(true);
+    setAnalysis("");
 
 
-<UploadCloud size={55}/>
+    const formData = new FormData();
 
+    formData.append(
+      "file",
+      selectedFile
+    );
 
-<h2>
-Drag & Drop your file
-</h2>
 
+    try {
 
-<p>
-PDF, DOCX, PPTX up to 50MB
-</p>
+      const response = await fetch(
+        "http://127.0.0.1:8000/upload",
+        {
+          method:"POST",
+          body:formData,
+        }
+      );
 
 
-<button>
-Choose File
-</button>
+      const data = await response.json();
 
 
-</div>
+      setAnalysis(
+        data.analysis
+      );
 
 
+    } catch(error){
 
+      console.error(error);
 
+      setAnalysis(
+        "❌ Something went wrong while analyzing your document."
+      );
 
-<div className="processing-card">
+    }
 
 
-<h3>
-Recent uploads
-</h3>
+    setLoading(false);
 
+  }
 
 
 
-<FileUpload
+  return (
 
-name="Networking_Fundamentals.pdf"
+    <div className="upload-page">
 
-status="AI Summary ready"
 
-/>
+      <div className="page-title">
 
+        <h1>
+          Upload your documents 📚
+        </h1>
 
+        <p>
+          StudyMind AI will analyze your document and create study material.
+        </p>
 
-<FileUpload
+      </div>
 
-name="OSPF_Routing.pptx"
 
-status="Processing..."
 
-loading
+      <div
+        className={`upload-box ${
+          dragActive ? "drag-active" : ""
+        }`}
 
-/>
+        onDragOver={(e)=>{
+          e.preventDefault();
+          setDragActive(true);
+        }}
 
+        onDragLeave={()=>{
+          setDragActive(false);
+        }}
 
+        onDrop={(e)=>{
 
-</div>
+          e.preventDefault();
 
+          setDragActive(false);
 
+          handleFiles(
+            e.dataTransfer.files
+          );
 
-</div>
+        }}
 
+      >
 
-)
 
-}
+        <UploadCloud size={55}/>
 
 
+        {selectedFile ? (
 
+          <>
 
+            <h2>
+              {selectedFile.name}
+            </h2>
 
-function FileUpload({name,status,loading}){
 
+            <p>
+              Ready for AI analysis
+            </p>
 
-return (
 
-<div className="file-item">
 
+            <button
+              className="primary-btn"
+              onClick={processFile}
+            >
 
-<div className="file-icon">
+              {
+                loading ? (
 
-<FileText size={22}/>
+                  <>
+                    <Loader className="spin"/>
+                    Analyzing...
+                  </>
 
-</div>
+                ) : (
 
+                  "Analyze with AI"
 
+                )
+              }
 
-<div className="file-info">
 
-<h4>
-{name}
-</h4>
+            </button>
 
 
-<p>
-{status}
-</p>
+          </>
 
-</div>
 
+        ):(
 
 
-{
-loading ?
+          <>
 
-<Loader className="spin"/>
+            <h2>
+              Drag & Drop your PDF
+            </h2>
 
-:
 
-<CheckCircle className="success"/>
+            <p>
+              Upload your course files
+            </p>
 
-}
 
+            <button
+              onClick={()=>
+                inputRef.current?.click()
+              }
+            >
 
+              Choose File
 
-</div>
+            </button>
 
 
-)
+          </>
+
+
+        )}
+
+
+
+        <input
+
+          ref={inputRef}
+
+          type="file"
+
+          hidden
+
+          accept=".pdf"
+
+          onChange={(e)=>
+            handleFiles(
+              e.target.files
+            )
+          }
+
+        />
+
+
+      </div>
+
+
+
+
+
+      {
+        analysis && (
+
+          <div className="card ai-report">
+
+
+            <h2>
+              🤖 StudyMind AI Analysis
+            </h2>
+
+
+
+            <div className="markdown-content">
+
+              <Markdown>
+
+                {analysis}
+
+              </Markdown>
+
+
+            </div>
+
+
+
+          </div>
+
+        )
+      }
+
+
+
+
+
+      <div className="upload-tip card">
+
+        <h3>
+          Tip 💡
+        </h3>
+
+
+        <p>
+
+          After analysis, continue studying from your{" "}
+
+          <Link
+            to="/library"
+            className="text-link"
+          >
+            Library
+          </Link>
+
+        </p>
+
+
+      </div>
+
+
+    </div>
+
+  );
 
 }

@@ -1,230 +1,210 @@
-import {
-Send,
-Paperclip,
-Plus
-} from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 
+import ChatSidebar from "../components/chat/ChatSidebar";
+import ChatHeader from "../components/chat/ChatHeader";
+import MessageBubble from "../components/chat/MessageBubble";
+import ChatInput from "../components/chat/ChatInput";
+import TypingIndicator from "../components/chat/TypingIndicator";
 
-export default function Chat(){
+import { sendChatMessage } from "../services/api.js";
 
+import "../styles/chat.css";
 
-return (
+export default function Chat() {
 
-<div className="chat-page">
+  const [conversations, setConversations] = useState(() => {
 
+    const saved = localStorage.getItem("studymind_chats");
 
-{/* HISTORY SIDEBAR INSIDE CHAT */}
+    if (saved) {
+      return JSON.parse(saved);
+    }
 
+    return [
+      {
+        id: Date.now(),
+        title: "New Chat",
+        messages: [],
+      },
+    ];
 
-<div className="chat-history">
+  });
 
+  const [activeChat, setActiveChat] = useState(conversations[0].id);
 
-<button className="new-chat">
-<Plus size={18}/>
-New Chat
-</button>
+  const [message, setMessage] = useState("");
 
+  const [thinking, setThinking] = useState(false);
 
+  const bottomRef = useRef(null);
 
-<h4>
-Today
-</h4>
+  useEffect(() => {
 
+    localStorage.setItem(
+      "studymind_chats",
+      JSON.stringify(conversations)
+    );
 
-<div className="chat-item active">
-Explain VLAN trunking
-</div>
+  }, [conversations]);
 
+  useEffect(() => {
 
-<div className="chat-item">
-OSPF configuration help
-</div>
+    bottomRef.current?.scrollIntoView({
+      behavior: "smooth",
+    });
 
+  }, [conversations, thinking]);
 
+  const currentChat =
+    conversations.find((c) => c.id === activeChat);
 
-<h4>
-Earlier
-</h4>
+  function newChat() {
 
+    const chat = {
+      id: Date.now(),
+      title: "New Chat",
+      messages: [],
+    };
 
-<div className="chat-item">
-NAT vs PAT
-</div>
+    setConversations((prev) => [...prev, chat]);
 
+    setActiveChat(chat.id);
 
-<div className="chat-item">
-Subnetting practice
-</div>
+  }
 
+  function updateMessages(messages) {
 
-<div className="chat-item">
-Python revision
-</div>
+    setConversations((prev) =>
+      prev.map((chat) =>
+        chat.id === activeChat
+          ? {
+              ...chat,
+              messages,
+              title:
+                messages.length > 0
+                  ? messages[0].content.slice(0, 30)
+                  : "New Chat",
+            }
+          : chat
+      )
+    );
 
+  }
 
-</div>
+  async function sendMessage() {
 
+    if (!message.trim()) return;
 
+    const userMessage = {
+      role: "user",
+      content: message,
+    };
 
+    const updatedMessages = [
+      ...currentChat.messages,
+      userMessage,
+    ];
 
+    updateMessages(updatedMessages);
 
-{/* CHAT AREA */}
+    const userPrompt = message;
 
+    setMessage("");
 
-<div className="chat-container">
+    setThinking(true);
 
+    try {
 
-<div className="chat-header">
+      const response = await sendChatMessage(
+        null,
+        userPrompt
+      );
 
-<div>
+      const aiMessage = {
+        role: "assistant",
+        content: response.answer,
+      };
 
-<h2>
-AI Tutor 🤖
-</h2>
+      updateMessages([
+        ...updatedMessages,
+        aiMessage,
+      ]);
 
-<p>
-Your personal learning assistant
-</p>
+    } catch (error) {
 
-</div>
+      updateMessages([
+        ...updatedMessages,
+        {
+          role: "assistant",
+          content:
+            "❌ Unable to contact the AI server.",
+        },
+      ]);
 
+      console.error(error);
 
-</div>
+    }
 
+    setThinking(false);
 
+  }
 
+    return (
+    <div className="chat-page-modern">
 
+      <ChatSidebar
+        conversations={conversations}
+        activeChat={activeChat}
+        setActiveChat={setActiveChat}
+        newChat={newChat}
+      />
 
-<div className="messages">
+      <div className="chat-main">
 
+        <ChatHeader />
 
+        <div className="messages">
 
-<div className="message ai">
+          {currentChat.messages.length === 0 && (
 
-<div className="message-avatar">
-AI
-</div>
+            <div className="welcome-chat">
 
+              <h1>👋 Welcome to StudyMind AI</h1>
 
-<div className="bubble">
+              <p>
+                Ask anything about your documents, courses, programming,
+                networking or let AI help you study smarter.
+              </p>
 
-Hi Safi 👋  
-<br/>
-I'm your StudyMind AI Tutor.
-<br/><br/>
+            </div>
 
-Ask me about your courses, upload notes, or ask me to explain anything.
+          )}
 
-</div>
+          {currentChat.messages.map((msg, index) => (
 
+            <MessageBubble
+              key={index}
+              role={msg.role}
+              content={msg.content}
+            />
 
-</div>
+          ))}
 
+          {thinking && <TypingIndicator />}
 
+          <div ref={bottomRef} />
 
+        </div>
 
+        <ChatInput
+          message={message}
+          setMessage={setMessage}
+          sendMessage={sendMessage}
+        />
 
+      </div>
 
-<div className="message user">
-
-
-<div className="bubble user-bubble">
-
-Explain VLAN trunking simply
-
-</div>
-
-
-</div>
-
-
-
-
-
-
-<div className="message ai">
-
-<div className="message-avatar">
-AI
-</div>
-
-
-<div className="bubble">
-
-
-Sure!
-
-Think of a trunk link as a highway between switches.
-
-It carries traffic from multiple VLANs using **802.1Q tags**.
-
-<br/><br/>
-
-Example:
-
-<pre>
-
-interface GigabitEthernet0/1
-
-switchport mode trunk
-
-switchport trunk allowed vlan 10,20,30
-
-</pre>
-
-
-</div>
-
-
-</div>
-
-
-
-</div>
-
-
-
-
-
-
-{/* INPUT */}
-
-
-<div className="chat-input">
-
-
-<button>
-
-<Paperclip size={20}/>
-
-</button>
-
-
-
-<input
-
-placeholder="Message your AI tutor..."
-
-/>
-
-
-
-<button className="send">
-
-<Send size={20}/>
-
-</button>
-
-
-</div>
-
-
-
-</div>
-
-
-</div>
-
-)
+    </div>
+  );
 
 }

@@ -1,26 +1,26 @@
+import { useState } from "react";
 import Sidebar from "./Sidebar";
 import Navbar from "./Navbar";
 
-export default function Layout({children}){
+export default function Layout({ children }) {
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
-return (
+  return (
+    <div className="app">
+      <Sidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
-<div className="app">
+      {sidebarOpen && (
+        <button
+          className="sidebar-overlay"
+          aria-label="Close menu"
+          onClick={() => setSidebarOpen(false)}
+        />
+      )}
 
-<Sidebar/>
-
-<div className="main-area">
-
-<Navbar/>
-
-<div className="page-content">
-{children}
-</div>
-
-</div>
-
-</div>
-
-)
-
+      <div className="main-area">
+        <Navbar onMenuClick={() => setSidebarOpen(true)} />
+        <div className="page-content">{children}</div>
+      </div>
+    </div>
+  );
 }

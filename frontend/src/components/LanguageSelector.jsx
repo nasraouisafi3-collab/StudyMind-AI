@@ -1,99 +1,45 @@
-import { useState } from "react"
-import { useLanguage } from "../context/LanguageContext"
+import { useState } from "react";
+import { useLanguage } from "../context/LanguageContext";
 
+const languages = [
+  { code: "en", label: "🇬🇧 English" },
+  { code: "fr", label: "🇫🇷 Français" },
+  { code: "tn", label: "🇹🇳 تونسي" },
+];
 
-function LanguageSelector(){
+export default function LanguageSelector() {
+  const { language, setLanguage } = useLanguage();
+  const [open, setOpen] = useState(false);
 
-const { setLanguage } = useLanguage()
+  const current = languages.find((item) => item.code === language) || languages[0];
 
-const [open,setOpen] = useState(false)
+  return (
+    <div className="language-selector">
+      <button
+        type="button"
+        className="language-btn"
+        onClick={() => setOpen(!open)}
+      >
+        🌐 {current.label}
+      </button>
 
-
-return (
-
-<div className="relative">
-
-
-<button
-
-onClick={() => setOpen(!open)}
-
-className="
-flex
-items-center
-gap-2
-px-4
-py-2
-rounded-full
-bg-white
-shadow
-border
-border-orange-200
-"
-
->
-
-🌐 Language
-
-</button>
-
-
-
-{
-open && (
-
-<div
-
-className="
-absolute
-right-0
-mt-2
-bg-white
-rounded-xl
-shadow-xl
-p-3
-space-y-2
-"
-
->
-
-
-<button
-onClick={()=>setLanguage("en")}
-className="block w-full text-left"
->
-🇬🇧 English
-</button>
-
-
-<button
-onClick={()=>setLanguage("fr")}
-className="block w-full text-left"
->
-🇫🇷 Français
-</button>
-
-
-<button
-onClick={()=>setLanguage("tn")}
-className="block w-full text-left"
->
-🇹🇳 تونسي
-</button>
-
-
-</div>
-
-)
-
+      {open && (
+        <div className="language-menu">
+          {languages.map((item) => (
+            <button
+              key={item.code}
+              type="button"
+              className={language === item.code ? "active" : ""}
+              onClick={() => {
+                setLanguage(item.code);
+                setOpen(false);
+              }}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
 }
-
-
-</div>
-
-)
-
-}
-
-
-export default LanguageSelector

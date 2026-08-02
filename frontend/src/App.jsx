@@ -10,7 +10,6 @@ import ForgotPassword from "./pages/ForgotPassword";
 import Dashboard from "./pages/Dashboard";
 import Chat from "./pages/Chat";
 import Upload from "./pages/Upload";
-import AITutor from "./pages/AITutor";
 import Library from "./pages/Library";
 import Quiz from "./pages/Quiz";
 import Flashcards from "./pages/Flashcards";
@@ -19,16 +18,31 @@ import Profile from "./pages/Profile";
 import Settings from "./pages/Settings";
 import Document from "./pages/Document";
 
-function App() {
-  return (
-    <Routes>
-      {/* Public pages */}
-      <Route path="/" element={<Home />} />
-      <Route path="/login" element={<Login />} />
-      <Route path="/register" element={<Register />} />
-      <Route path="/forgot-password" element={<ForgotPassword />} />
 
-      {/* Dashboard */}
+function App() {
+
+  return (
+
+    <Routes>
+
+
+      {/* Public */}
+
+      <Route path="/" element={<Home />} />
+
+      <Route path="/login" element={<Login />} />
+
+      <Route path="/register" element={<Register />} />
+
+      <Route 
+        path="/forgot-password" 
+        element={<ForgotPassword />} 
+      />
+
+
+
+      {/* Main App */}
+
       <Route
         path="/dashboard"
         element={
@@ -38,26 +52,8 @@ function App() {
         }
       />
 
-      {/* Chat */}
-      <Route
-        path="/chat"
-        element={
-          <Layout>
-            <Chat />
-          </Layout>
-        }
-      />
 
-      <Route
-        path="/chat/:id"
-        element={
-          <Layout>
-            <Chat />
-          </Layout>
-        }
-      />
 
-      {/* Upload */}
       <Route
         path="/upload"
         element={
@@ -67,7 +63,8 @@ function App() {
         }
       />
 
-      {/* Library */}
+
+
       <Route
         path="/library"
         element={
@@ -77,7 +74,8 @@ function App() {
         }
       />
 
-      {/* Quiz */}
+
+
       <Route
         path="/quiz"
         element={
@@ -86,6 +84,7 @@ function App() {
           </Layout>
         }
       />
+
 
       <Route
         path="/quiz/:id"
@@ -96,7 +95,8 @@ function App() {
         }
       />
 
-      {/* Flashcards */}
+
+
       <Route
         path="/flashcards"
         element={
@@ -105,6 +105,7 @@ function App() {
           </Layout>
         }
       />
+
 
       <Route
         path="/flashcards/:id"
@@ -115,7 +116,8 @@ function App() {
         }
       />
 
-      {/* Progress */}
+
+
       <Route
         path="/progress"
         element={
@@ -125,7 +127,8 @@ function App() {
         }
       />
 
-      {/* Profile */}
+
+
       <Route
         path="/profile"
         element={
@@ -135,7 +138,8 @@ function App() {
         }
       />
 
-      {/* Settings */}
+
+
       <Route
         path="/settings"
         element={
@@ -145,7 +149,8 @@ function App() {
         }
       />
 
-      {/* Document */}
+
+
       <Route
         path="/document/:id"
         element={
@@ -155,33 +160,74 @@ function App() {
         }
       />
 
-        {/* AI Tutor */}
 
-        <Route
+
+      {/* AI Tutor ONLY */}
+
+      <Route
         path="/ai-tutor"
         element={
           <Layout>
             <Chat />
           </Layout>
         }
-        />
+      />
 
 
-<Route
-  path="/ai-tutor/:id"
-  element={
-    <Layout>
-      <AITutor />
-    </Layout>
-  }
-/>
+      <Route
+        path="/ai-tutor/:id"
+        element={
+          <Layout>
+            <Chat />
+          </Layout>
+        }
+      />
+
+
+
+      {/* Old chat redirect */}
+
+      <Route
+        path="/chat"
+        element={
+          <Navigate 
+            to="/ai-tutor" 
+            replace 
+          />
+        }
+      />
+
+
+      <Route
+        path="/chat/:id"
+        element={
+          <Navigate 
+            to="/ai-tutor/:id" 
+            replace 
+          />
+        }
+      />
 
 
 
       {/* Fallback */}
-      <Route path="*" element={<Navigate to="/" replace />} />
+
+      <Route
+        path="*"
+        element={
+          <Navigate 
+            to="/" 
+            replace 
+          />
+        }
+      />
+
+
     </Routes>
+
   );
+
 }
+
 
 export default App;

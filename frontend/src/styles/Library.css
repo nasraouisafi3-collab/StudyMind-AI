@@ -1,0 +1,390 @@
+/* ===========================
+   Library Page
+=========================== */
+
+.library-page {
+
+  min-height:100vh;
+
+  background:#ffffff;
+
+  padding:32px;
+
+}
+
+
+/* Header */
+
+.library-title {
+
+  font-size:36px;
+
+  font-weight:800;
+
+  color:#1e293b;
+
+}
+
+
+.library-subtitle {
+
+  margin-top:8px;
+
+  color:#64748b;
+
+}
+
+
+
+/* ===========================
+   Search
+=========================== */
+
+.library-search-box {
+
+  margin-top:30px;
+
+  width:500px;
+
+  max-width:100%;
+
+  background:white;
+
+  display:flex;
+
+  align-items:center;
+
+  gap:12px;
+
+  padding:14px 20px;
+
+  border-radius:18px;
+
+  border:1px solid #e5e7eb;
+
+  box-shadow:
+  0 10px 25px rgba(0,0,0,.08);
+
+}
+
+
+.library-search-box input {
+
+  flex:1;
+
+  border:none;
+
+  outline:none;
+
+  font-size:16px;
+
+}
+
+
+
+/* ===========================
+   Cards
+=========================== */
+
+.library-grid {
+
+  margin-top:35px;
+
+  display:grid;
+
+  grid-template-columns:
+  repeat(auto-fill,minmax(280px,1fr));
+
+  gap:24px;
+
+}
+
+
+
+.document-card {
+
+  background:
+  linear-gradient(
+    145deg,
+    #273449,
+    #111827
+  );
+
+  border-radius:26px;
+
+  padding:24px;
+
+  min-height:260px;
+
+  border:
+  1px solid rgba(255,255,255,.08);
+
+  box-shadow:
+  0 15px 35px rgba(0,0,0,.18);
+
+  transition:
+  transform .35s ease,
+  box-shadow .35s ease,
+  border .35s ease;
+
+}
+
+
+
+.document-card:hover {
+
+  transform:
+  translateY(-10px)
+  scale(1.02);
+
+  border-color:#D97732;
+
+  box-shadow:
+  0 25px 65px rgba(217,119,50,.60);
+
+}
+
+
+
+/* ===========================
+   Top
+=========================== */
+
+.document-top {
+
+  display:flex;
+
+  justify-content:space-between;
+
+  align-items:center;
+
+}
+
+
+
+.document-icon {
+
+  width:62px;
+
+  height:62px;
+
+  border-radius:18px;
+
+  background:white;
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:center;
+
+  transition:.3s ease;
+
+}
+
+
+
+.document-card:hover .document-icon {
+
+  transform:
+  rotate(-8deg)
+  scale(1.08);
+
+}
+
+
+
+.document-icon svg {
+
+  color:#111827;
+
+}
+
+
+
+/* PDF Badge */
+
+.pdf-badge {
+
+  background:#D97732;
+
+  color:white;
+
+  padding:6px 14px;
+
+  border-radius:20px;
+
+  font-size:12px;
+
+  font-weight:700;
+
+}
+
+
+
+/* ===========================
+   Text
+=========================== */
+
+.document-title {
+
+  margin-top:20px;
+
+  color:white;
+
+  font-size:20px;
+
+  font-weight:700;
+
+  line-height:1.4;
+
+  display:-webkit-box;
+
+  -webkit-line-clamp:2;
+
+  -webkit-box-orient:vertical;
+
+  overflow:hidden;
+
+}
+
+
+
+.document-description {
+
+  margin-top:8px;
+
+  color:#cbd5e1;
+
+}
+
+
+
+/* ===========================
+   Buttons
+=========================== */
+
+.document-actions {
+
+  display:flex;
+
+  gap:10px;
+
+  margin-top:22px;
+
+}
+
+
+
+.library-btn {
+
+  height:40px;
+
+  border:none;
+
+  border-radius:13px;
+
+  background:white;
+
+  color:#111827;
+
+  font-weight:700;
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:center;
+
+  cursor:pointer;
+
+  flex-shrink:0;
+
+  transition:
+  transform .3s ease,
+  background .3s ease,
+  box-shadow .3s ease,
+  color .3s ease;
+
+  box-shadow:
+  0 8px 18px rgba(0,0,0,.12);
+
+}
+
+
+
+.library-btn:hover {
+
+  transform:
+  translateY(-4px)
+  scale(1.05);
+
+  background:#D97732;
+
+  color:white;
+
+  box-shadow:
+  0 12px 30px rgba(217,119,50,.55);
+
+}
+
+
+
+/* Icons */
+
+.library-btn svg {
+
+  color:#111827;
+
+  stroke:#111827;
+
+  transition:.3s ease;
+
+}
+
+
+
+.library-btn:hover svg {
+
+  color:white;
+
+  stroke:white;
+
+  transform:
+  scale(1.15);
+
+}
+
+
+
+/* Open button */
+
+.open-btn {
+
+  padding:0 18px;
+
+}
+
+
+
+/* Quiz / Flashcards / AI */
+
+.ai-btn {
+
+  width:40px;
+
+}
+
+
+
+/* Empty */
+
+.empty-library {
+
+  margin-top:40px;
+
+  text-align:center;
+
+  color:#64748b;
+
+}

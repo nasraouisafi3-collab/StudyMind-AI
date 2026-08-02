@@ -1,26 +1,30 @@
-import { Sparkles } from "lucide-react";
-
-export default function ChatHeader() {
+export default function ChatHeader({ mode }) {
 
   return (
 
-    <header className="chat-header-modern">
+    <header className="chat-header">
 
-      <div>
+      <div className="chat-title">
 
-        <h2>StudyMind AI Tutor</h2>
+        <h2>
+          StudyMind AI Tutor
+        </h2>
 
         <p>
-          Your intelligent study assistant
+
+          {
+            mode === "document"
+
+            ?
+
+            "📄 Document AI Mode"
+
+            :
+
+            "🌎 General AI Mode"
+          }
+
         </p>
-
-      </div>
-
-      <div className="chat-badge">
-
-        <Sparkles size={16} />
-
-        GPT Powered
 
       </div>
 

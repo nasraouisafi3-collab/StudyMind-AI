@@ -8,7 +8,7 @@ import {
   Search
 } from "lucide-react";
 
-import "../styles/library.css";
+import "../styles/Library.css";
 
 export default function Library() {
 

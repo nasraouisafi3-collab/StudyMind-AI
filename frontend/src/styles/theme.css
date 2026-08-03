@@ -1,0 +1,254 @@
+/* =====================================================
+   StudyMind AI Design System
+===================================================== */
+
+/* ---------- Colors ---------- */
+
+:root{
+
+  --primary:#D97732;
+  --primary-hover:#EA8B45;
+  --primary-light:#FDF3EC;
+
+  --dark:#111827;
+  --text:#1F2937;
+  --text-light:#6B7280;
+
+  --background:#FAFBFD;
+
+  --white:#FFFFFF;
+
+  --border:#E5E7EB;
+
+}
+
+
+/* ---------- Radius ---------- */
+
+:root{
+
+  --radius-sm:14px;
+  --radius-md:18px;
+  --radius-lg:24px;
+  --radius-xl:28px;
+
+}
+
+
+/* ---------- Shadows ---------- */
+
+:root{
+
+  --shadow-sm:
+  0 8px 20px rgba(0,0,0,.08);
+
+  --shadow-md:
+  0 15px 35px rgba(0,0,0,.12);
+
+  --shadow-lg:
+  0 25px 60px rgba(0,0,0,.16);
+
+  --shadow-orange:
+  0 18px 40px rgba(217,119,50,.28);
+
+}
+
+
+/* ---------- Speed ---------- */
+
+:root{
+
+  --fast:.25s;
+  --normal:.35s;
+  --slow:.5s;
+
+}
+
+
+/* ---------- Glass ---------- */
+
+.glass{
+
+  background:
+  rgba(255,255,255,.15);
+
+  backdrop-filter:
+  blur(18px);
+
+  -webkit-backdrop-filter:
+  blur(18px);
+
+  border:
+  1px solid rgba(255,255,255,.25);
+
+}
+
+
+/* ---------- Card ---------- */
+
+.card{
+
+  background:white;
+
+  border-radius:24px;
+
+  box-shadow:var(--shadow-md);
+
+  transition:
+
+  transform var(--normal),
+
+  box-shadow var(--normal),
+
+  border var(--normal);
+
+}
+
+
+.card:hover{
+
+  transform:
+
+  translateY(-6px);
+
+  box-shadow:
+
+  var(--shadow-orange);
+
+}
+
+
+/* ---------- Buttons ---------- */
+
+.primary-btn{
+
+  background:var(--primary);
+
+  color:white;
+
+  border:none;
+
+  border-radius:16px;
+
+  padding:14px 24px;
+
+  display:flex;
+
+  align-items:center;
+
+  gap:10px;
+
+  cursor:pointer;
+
+  transition:all .3s ease;
+
+}
+
+
+.primary-btn:hover{
+
+  transform:
+
+  translateY(-4px);
+
+  background:
+
+  var(--primary-hover);
+
+  box-shadow:
+
+  var(--shadow-orange);
+
+}
+
+
+.secondary-btn{
+
+  background:white;
+
+  color:var(--dark);
+
+  border:none;
+
+  border-radius:16px;
+
+  padding:14px 22px;
+
+  cursor:pointer;
+
+  transition:all .3s ease;
+
+  box-shadow:
+
+  var(--shadow-sm);
+
+}
+
+
+.secondary-btn:hover{
+
+  transform:
+
+  translateY(-4px);
+
+  background:
+
+  var(--primary);
+
+  color:white;
+
+}
+
+
+/* ---------- Hover Lift ---------- */
+
+.hover-lift{
+
+  transition:all .35s ease;
+
+}
+
+
+.hover-lift:hover{
+
+  transform:
+
+  translateY(-6px);
+
+}
+
+
+/* ---------- Fade Animation ---------- */
+
+.fade-up{
+
+  animation:
+
+  fadeUp .7s ease;
+
+}
+
+
+@keyframes fadeUp{
+
+from{
+
+opacity:0;
+
+transform:
+
+translateY(30px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:
+
+translateY(0);
+
+}
+
+}

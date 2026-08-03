@@ -1,3 +1,4 @@
+import "../styles/Dashboard.css";
 import { Link } from "react-router-dom";
 import {
   FileText,
@@ -80,116 +81,129 @@ return (
 
 {/* HERO */}
 
+<div className="hero glass fade-up">
 
-<div className="welcome">
+  <div className="hero-left">
 
+    <span className="hero-badge">
 
-<div>
+      ✨ Powered by StudyMind AI
 
+    </span>
 
-<h1>
+    <h1>
 
-{getGreeting()}, Safi 👋
+      {getGreeting()}, Safi 👋
 
-</h1>
+    </h1>
 
+    <p>
 
-<p>
+      Continue mastering your courses with your personal AI tutor.
+      Stay consistent and reach your study goals faster.
 
-Your AI tutor is ready.
-Continue your learning journey.
+    </p>
 
-</p>
+    <Link
+      to="/chat"
+      className="primary-btn"
+    >
+      <Sparkles size={18}/>
+      Ask AI Tutor
+    </Link>
 
+  </div>
+
+  <div className="hero-right">
+
+    <div className="hero-stat">
+
+      <h2>18</h2>
+
+      <span>Documents</span>
+
+    </div>
+
+    <div className="hero-stat">
+
+      <h2>214</h2>
+
+      <span>Flashcards</span>
+
+    </div>
+
+    <div className="hero-stat">
+
+      <h2>6🔥</h2>
+
+      <span>Day Streak</span>
+
+    </div>
+
+  </div>
 
 </div>
-
-
-
-
-<Link
-
-to="/chat"
-
-className="primary-btn"
-
->
-
-<Sparkles size={18}/>
-
-Ask AI Tutor
-
-</Link>
-
-
-</div>
-
-
-
-
 
 
 
 
 {/* CONTINUE LEARNING */}
 
+<div className="continue-card glass fade-up">
 
+  <div className="continue-left">
 
-<div className="card next-step">
+    <span className="continue-badge">
+      📚 Continue Learning
+    </span>
 
+    <h2>
+      Computer Networks — OSPF Routing
+    </h2>
 
-<div>
+    <p>
+      You stopped at Chapter 4. You're almost done with this course.
+    </p>
 
+    <div className="progress-bar">
 
-<span className="next-label">
+      <div
+        className="progress-fill"
+        style={{ width: "72%" }}
+      ></div>
 
-Continue learning
+    </div>
 
-</span>
+    <span className="progress-text">
 
+      72% Completed
 
-<h3>
+    </span>
 
-Computer Networks - OSPF Routing
+  </div>
 
-</h3>
+  <div className="continue-right">
 
+    <div className="time-box">
 
-<p>
+      ⏱️
 
-You stopped at chapter 4.
-10 minutes left to complete today's goal.
+      <strong>10 min</strong>
 
-</p>
+      <span>Remaining</span>
 
+    </div>
+
+    <Link
+      to="/flashcards/2"
+      className="primary-btn"
+    >
+      Continue
+    </Link>
+
+  </div>
 
 </div>
-
-
-
-
-<Link
-
-to="/flashcards/2"
-
-className="secondary-btn"
-
->
-
-Continue
-
-</Link>
-
-
-
-</div>
-
-
-
-
-
-
-
 
 
 {/* STATS */}
@@ -270,192 +284,208 @@ key={item.title}
 
 {/* DOCUMENTS */}
 
+<div className="dashboard-grid">
 
+  {/* DOCUMENTS */}
 
-<div className="card">
+  <div className="card fade-up">
 
+    <div className="card-header">
 
-<div className="card-header">
+      <h3>
+        📚 Recent Documents
+      </h3>
 
+      <Link to="/library">
+        View all →
+      </Link>
 
-<h3>
+    </div>
 
-Recent documents
+    <div className="recent-documents">
 
-</h3>
+      {recentDocs.map((doc) => (
 
+        <Link
+          key={doc.id}
+          to={`/document/${doc.id}`}
+          className="recent-document"
+        >
 
+          <div className="recent-icon">
+            <FileText size={28} />
+          </div>
 
-<Link to="/library">
+          <div className="recent-content">
 
-View all
+            <h4>
+              {doc.title}
+            </h4>
 
-</Link>
+            <p>
+              {doc.pages} pages • {doc.status}
+            </p>
 
+            <div className="mini-progress">
 
+              <div
+                className="mini-progress-fill"
+                style={{ width: "70%" }}
+              ></div>
+
+            </div>
+
+          </div>
+
+        </Link>
+
+      ))}
+
+    </div>
+
+  </div>
+
+  {/* QUICK ACTIONS */}
+
+  <div className="card quick-actions fade-up">
+
+    <div className="card-header">
+
+      <h3>⚡ AI Quick Actions</h3>
+
+      <span>Everything you need in one click</span>
+
+    </div>
+
+    <div className="actions-grid">
+
+      <Link to="/upload" className="action-card">
+
+        <div className="action-icon">
+          <Upload size={30} />
+        </div>
+
+        <h4>Upload PDF</h4>
+
+        <p>Analyze a new study document</p>
+
+      </Link>
+
+      <Link to="/quiz" className="action-card">
+
+        <div className="action-icon">
+          <Brain size={30} />
+        </div>
+
+        <h4>Generate Quiz</h4>
+
+        <p>Create AI questions instantly</p>
+
+      </Link>
+
+      <Link to="/flashcards" className="action-card">
+
+        <div className="action-icon">
+          <Layers size={30} />
+        </div>
+
+        <h4>Flashcards</h4>
+
+        <p>Memorize faster with AI</p>
+
+      </Link>
+
+      <Link to="/chat" className="action-card featured-ai">
+
+        <div className="action-icon">
+          <MessageSquare size={30} />
+        </div>
+
+        <h4>AI Tutor</h4>
+
+        <p>Chat with your personal tutor</p>
+
+      </Link>
+
+    </div>
+
+  </div>
 
 </div>
-
-
-
-
-
-
-{
-
-recentDocs.map(doc=>(
-
-
-<Link
-
-to={`/document/${doc.id}`}
-
-className="document"
-
-key={doc.id}
-
->
-
-
-<div className="pdf">
-
-PDF
-
-</div>
-
-
-
-<div>
-
-
-<strong>
-
-{doc.title}
-
-</strong>
-
-
-<p>
-
-{doc.status} • {doc.pages} pages
-
-</p>
-
-
-</div>
-
-
-
-</Link>
-
-
-
-))
-
-
-}
-
-
-
-
-</div>
-
-
-
-
-
-
-
-
 
 {/* QUICK ACTIONS */}
 
+<div className="card quick-actions fade-up">
 
+  <div className="card-header">
 
-<div className="card">
+    <h3>⚡ AI Quick Actions</h3>
 
+    <span>Everything you need in one click</span>
 
-<h3>
+  </div>
 
-AI Quick Actions
+  <div className="actions-grid">
 
-</h3>
+    <Link to="/upload" className="action-card">
 
+      <div className="action-icon">
+        <Upload size={30}/>
+      </div>
 
+      <h4>Upload PDF</h4>
 
+      <p>Analyze a new study document</p>
 
-<Link
+    </Link>
 
-to="/upload"
+    <Link to="/quiz" className="action-card">
 
-className="action"
+      <div className="action-icon">
+        <Brain size={30}/>
+      </div>
 
->
+      <h4>Generate Quiz</h4>
 
-<Upload size={18}/>
+      <p>Create AI questions instantly</p>
 
-Upload new course
+    </Link>
 
-</Link>
+    <Link to="/flashcards" className="action-card">
 
+      <div className="action-icon">
+        <Layers size={30}/>
+      </div>
 
+      <h4>Flashcards</h4>
 
+      <p>Memorize faster with AI</p>
 
-<Link
+    </Link>
 
-to="/quiz"
+    <Link to="/chat" className="action-card featured-ai">
 
-className="action"
+      <div className="action-icon">
+        <MessageSquare size={30}/>
+      </div>
 
->
+      <h4>AI Tutor</h4>
 
-<Brain size={18}/>
+      <p>Chat with your personal tutor</p>
 
-Generate quiz
+    </Link>
 
-</Link>
-
-
-
-
-
-<Link
-
-to="/flashcards"
-
-className="action"
-
->
-
-<Layers size={18}/>
-
-Create flashcards
-
-</Link>
-
-
-
-
-
-<Link
-
-to="/chat"
-
-className="action"
-
->
-
-<MessageSquare size={18}/>
-
-Ask AI anything
-
-</Link>
-
-
-
-
+  </div>
 
 </div>
+
+
+
+
+
+
+
+
 
 
 

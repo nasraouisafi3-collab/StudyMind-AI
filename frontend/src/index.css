@@ -450,32 +450,143 @@ border:1px solid var(--border);
 
 }
 
-
-
-
+/* ===========================================================
+   STATISTICS
+=========================================================== */
 
 .stats-grid{
 
-display:grid;
+  display:grid;
 
-grid-template-columns:repeat(4,1fr);
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
 
-gap:20px;
+  gap:24px;
+
+  margin-bottom:35px;
 
 }
 
-
-
-
 .stat-card{
 
-background:white;
+  position:relative;
 
-padding:22px;
+  overflow:hidden;
 
-border-radius:20px;
+  display:flex;
 
-border:1px solid var(--border);
+  align-items:center;
+
+  gap:18px;
+
+  padding:26px;
+
+  border-radius:24px;
+
+  background:white;
+
+  border:1px solid rgba(229,231,235,.9);
+
+  box-shadow:var(--shadow-md);
+
+  transition:all .35s ease;
+
+}
+
+.stat-card::before{
+
+  content:"";
+
+  position:absolute;
+
+  inset:0;
+
+  background:linear-gradient(
+    135deg,
+    rgba(217,119,50,.05),
+    transparent
+  );
+
+  opacity:0;
+
+  transition:.35s;
+
+}
+
+.stat-card:hover{
+
+  transform:
+  translateY(-8px);
+
+  border-color:#D97732;
+
+  box-shadow:
+  0 20px 45px rgba(217,119,50,.22);
+
+}
+
+.stat-card:hover::before{
+
+  opacity:1;
+
+}
+
+/* Icon */
+
+.stat-icon{
+
+  width:68px;
+
+  height:68px;
+
+  display:flex;
+
+  justify-content:center;
+
+  align-items:center;
+
+  border-radius:20px;
+
+  background:var(--primary-light);
+
+  color:var(--primary);
+
+  transition:.35s;
+
+}
+
+.stat-card:hover .stat-icon{
+
+  transform:
+  rotate(-8deg)
+  scale(1.12);
+
+  background:var(--primary);
+
+  color:white;
+
+}
+
+/* Number */
+
+.stat-card h2{
+
+  font-size:34px;
+
+  font-weight:800;
+
+  color:var(--dark);
+
+  margin-bottom:4px;
+
+}
+
+/* Text */
+
+.stat-card p{
+
+  color:var(--text-light);
+
+  font-size:15px;
 
 }
 
@@ -5274,5 +5385,36 @@ font-weight:600;
     opacity: 1;
 
   }
+
+}
+
+
+.stat-card{
+
+  animation:fadeUp .7s ease both;
+
+}
+
+.stat-card:nth-child(1){
+
+  animation-delay:.10s;
+
+}
+
+.stat-card:nth-child(2){
+
+  animation-delay:.20s;
+
+}
+
+.stat-card:nth-child(3){
+
+  animation-delay:.30s;
+
+}
+
+.stat-card:nth-child(4){
+
+  animation-delay:.40s;
 
 }

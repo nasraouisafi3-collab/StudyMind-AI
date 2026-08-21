@@ -160,8 +160,8 @@ English
 Français
 </option>
 
-<option>
-العربية
+<option className="arabic-option">
+  تونسي
 </option>
 
 

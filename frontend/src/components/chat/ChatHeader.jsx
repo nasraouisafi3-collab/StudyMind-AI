@@ -6,25 +6,24 @@ export default function ChatHeader({ mode }) {
 
       <div className="chat-title">
 
-        <h2>
-          StudyMind AI Tutor
-        </h2>
+        <div className="chat-title-icon">
+          ✦
+        </div>
 
-        <p>
+        <div className="chat-title-text">
 
-          {
-            mode === "document"
+          <h2>
+            StudyMind AI Tutor
+          </h2>
 
-            ?
+          <p>
+            {mode === "document"
+              ? "📄 Document AI Mode"
+              : "🌐 General AI Mode"
+            }
+          </p>
 
-            "📄 Document AI Mode"
-
-            :
-
-            "🌎 General AI Mode"
-          }
-
-        </p>
+        </div>
 
       </div>
 

@@ -89,15 +89,15 @@ export default function Upload() {
 
       <div className="page-title">
 
-        <h1>
-          Upload your documents 📚
-        </h1>
+  <h1>
+  Turn your documents into <span>knowledge</span> ✨
+</h1>
 
-        <p>
-          StudyMind AI will analyze your document and create study material.
-        </p>
+  <p>
+    Upload a PDF and let StudyMind AI transform it into an interactive learning experience.
+  </p>
 
-      </div>
+</div>
 
 
 
@@ -130,7 +130,9 @@ export default function Upload() {
       >
 
 
-        <UploadCloud size={55}/>
+        <div className="upload-icon-wrap">
+  <UploadCloud size={34} />
+</div>
 
 
         {selectedFile ? (

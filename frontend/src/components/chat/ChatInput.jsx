@@ -1,9 +1,10 @@
 import { Paperclip, Send } from "lucide-react";
 
 export default function ChatInput({
-  message,
-  setMessage,
-  sendMessage,
+message,
+setMessage,
+sendMessage,
+thinking,
 }) {
 
   return (
@@ -21,14 +22,18 @@ export default function ChatInput({
         placeholder="Ask StudyMind anything..."
         onChange={(e) => setMessage(e.target.value)}
         onKeyDown={(e) => {
-          if (e.key === "Enter") sendMessage();
-        }}
+           if (e.key === "Enter" && !thinking) {
+    e.preventDefault();
+    sendMessage();
+  }
+}}
       />
 
-      <button
-        className="send-btn"
-        onClick={sendMessage}
-      >
+     <button
+  className="send-btn"
+  onClick={sendMessage}
+  disabled={thinking}
+>
         <Send size={18} />
       </button>
 

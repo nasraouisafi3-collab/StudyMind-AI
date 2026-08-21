@@ -194,7 +194,7 @@ export default function Chat() {
   async function sendMessage(){
 
 
-    if(!message.trim()) return;
+    if(!message.trim() || thinking) return;
 
 
 
@@ -464,7 +464,7 @@ export default function Chat() {
 
               ?
 
-              "Ask anything about programming, networking and courses."
+              "Ask anything, learn something new, or get help with whatever you're working on."
 
               :
 
@@ -528,13 +528,10 @@ export default function Chat() {
 
 
         <ChatInput
-
-          message={message}
-
-          setMessage={setMessage}
-
-          sendMessage={sendMessage}
-
+      message={message}
+      setMessage={setMessage}
+      sendMessage={sendMessage}
+      thinking={thinking}
         />
 
 

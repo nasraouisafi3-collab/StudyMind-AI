@@ -15,12 +15,15 @@ from services.flashcard_service import generate_flashcards
 
 router = APIRouter()
 
+
 UPLOAD_FOLDER = "uploads"
 DATA_FOLDER = "data"
 LIBRARY_FILE = os.path.join(DATA_FOLDER, "library.json")
 
+
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 os.makedirs(DATA_FOLDER, exist_ok=True)
+
 
 if not os.path.exists(LIBRARY_FILE):
     with open(LIBRARY_FILE, "w", encoding="utf-8") as f:
@@ -48,18 +51,33 @@ def upload_pdf(file: UploadFile = File(...)):
     with open(file_path, "wb") as buffer:
         shutil.copyfileobj(file.file, buffer)
 
-        file_hash = calculate_file_hash(file_path)
+    file_hash = calculate_file_hash(file_path)
+
+
+    # =========================================================
+    # LOAD EXISTING LIBRARY
+    # =========================================================
 
     documents = []
 
     try:
+
         with open(LIBRARY_FILE, "r", encoding="utf-8") as f:
             documents = json.load(f)
+
     except (json.JSONDecodeError, FileNotFoundError):
+
         documents = []
 
+
+    # =========================================================
+    # DUPLICATE CHECK
+    # =========================================================
+
     for doc in documents:
+
         if doc.get("file_hash") == file_hash:
+
             return {
                 "success": False,
                 "message": "This document already exists.",
@@ -67,16 +85,37 @@ def upload_pdf(file: UploadFile = File(...)):
                 "document": doc
             }
 
+
+    # =========================================================
+    # EXTRACT PDF TEXT
+    # =========================================================
+
     print("Extracting PDF text...")
 
     text = extract_text(file_path)
+
+
+    # =========================================================
+    # AI ANALYSIS + AI TITLE
+    # =========================================================
 
     print("Generating analysis...")
 
     analysis_prompt = f"""
 Analyze this study document.
 
-Return a structured Markdown answer.
+First, return exactly one line in this format:
+
+DOCUMENT_TITLE: <short, clear, human-friendly title>
+
+Rules for the title:
+- Describe the main subject of the document.
+- Do not use the original filename.
+- Keep it between 3 and 10 words.
+- Make it natural and easy for a student to recognize.
+- Do not add quotes around the title.
+
+Then return a structured Markdown answer.
 
 Include:
 
@@ -105,10 +144,46 @@ Document:
 {text[:12000]}
 """
 
+
     analysis = ask_groq(
         analysis_prompt,
         mode="summary"
     )
+
+
+    # =========================================================
+    # EXTRACT AI-GENERATED TITLE
+    # =========================================================
+
+    title = file.filename.rsplit(".", 1)[0]
+
+    if analysis:
+
+        for line in analysis.splitlines():
+
+            if line.strip().startswith("DOCUMENT_TITLE:"):
+
+                ai_title = line.split(":", 1)[1].strip()
+
+                if ai_title:
+                    title = ai_title
+
+                break
+
+
+        # Remove the technical title line
+        # from the visible analysis.
+
+        analysis = "\n".join(
+            line
+            for line in analysis.splitlines()
+            if not line.strip().startswith("DOCUMENT_TITLE:")
+        ).strip()
+
+
+    # =========================================================
+    # GENERATE FLASHCARDS
+    # =========================================================
 
     print("Generating flashcards...")
 
@@ -116,27 +191,61 @@ Document:
         text[:12000]
     )
 
+
+    # =========================================================
+    # GENERATE QUIZ
+    # =========================================================
+
     print("Generating quiz...")
 
     quiz = generate_quiz(
         text[:12000]
     )
 
+
+    # =========================================================
+    # CREATE LIBRARY DOCUMENT
+    # =========================================================
+
     new_document = {
+
         "id": str(uuid.uuid4()),
+
         "filename": file.filename,
-        "uploaded_at": datetime.now().strftime("%Y-%m-%d %H:%M"),
+
+        "title": title,
+
+        "uploaded_at": datetime.now().strftime(
+            "%Y-%m-%d %H:%M"
+        ),
+
         "filepath": file_path,
+
         "file_hash": file_hash,
+
         "text": text,
+
         "analysis": analysis,
+
         "flashcards": flashcards,
+
         "quiz": quiz
     }
 
+
+    # =========================================================
+    # SAVE TO LIBRARY
+    # =========================================================
+
     documents.append(new_document)
 
-    with open(LIBRARY_FILE, "w", encoding="utf-8") as f:
+
+    with open(
+        LIBRARY_FILE,
+        "w",
+        encoding="utf-8"
+    ) as f:
+
         json.dump(
             documents,
             f,
@@ -144,10 +253,15 @@ Document:
             ensure_ascii=False
         )
 
+
     print("Finished!")
 
+
     return {
+
         "success": True,
+
         "message": "File processed successfully!",
+
         "document": new_document
     }

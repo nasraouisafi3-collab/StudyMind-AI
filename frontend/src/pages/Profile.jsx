@@ -15,7 +15,7 @@ return (
 <div className="profile-page">
 
 
-<div className="profile-header card">
+<div className="profile-header card profile-animate profile-delay-1">
 
 
 <div className="profile-avatar">
@@ -53,7 +53,7 @@ Edit Profile
 
 
 
-<div className="stats-grid">
+<div className="stats-grid profile-stats profile-animate profile-delay-2">
 
 
 <div className="stat-card">
@@ -128,7 +128,7 @@ Mastery
 
 
 
-<div className="profile-grid">
+<div className="profile-grid profile-animate profile-delay-3">
 
 
 
@@ -192,15 +192,15 @@ Learning Focus 🎯
 <div className="tags">
 
 <span>
-Networking
+  🖧 Networking
 </span>
 
 <span>
-Cybersecurity
+  🔐 Cybersecurity
 </span>
 
 <span>
-Programming
+  💻 Programming
 </span>
 
 
@@ -225,7 +225,7 @@ AI uses these topics to personalize your learning experience.
 
 
 
-<div className="card achievements">
+<div className="card achievements profile-animate profile-delay-4">
 
 
 <h2>

@@ -1,5 +1,6 @@
 import "../styles/Dashboard.css";
 import { Link } from "react-router-dom";
+
 import {
   FileText,
   Brain,
@@ -8,7 +9,6 @@ import {
   Upload,
   Sparkles,
   TrendingUp,
-  Clock,
 } from "lucide-react";
 
 import { mockDocuments } from "../data/mockDocuments";
@@ -55,12 +55,9 @@ export default function Dashboard() {
 
   return (
     <div className="dashboard">
-
       {/* HERO */}
       <div className="hero glass fade-up">
-
         <div className="hero-left">
-
           <span className="hero-badge">
             ✨ Powered by StudyMind AI
           </span>
@@ -81,11 +78,9 @@ export default function Dashboard() {
             <Sparkles size={18} />
             Ask AI Tutor
           </Link>
-
         </div>
 
         <div className="hero-right">
-
           <div className="hero-stat">
             <h2>18</h2>
             <span>Documents</span>
@@ -100,17 +95,12 @@ export default function Dashboard() {
             <h2>6🔥</h2>
             <span>Day Streak</span>
           </div>
-
         </div>
-
       </div>
-
 
       {/* CONTINUE LEARNING */}
       <div className="continue-card glass fade-up">
-
         <div className="continue-left">
-
           <span className="continue-badge">
             📚 Continue Learning
           </span>
@@ -124,22 +114,18 @@ export default function Dashboard() {
           </p>
 
           <div className="progress-bar">
-
             <div
               className="progress-fill"
               style={{ width: "72%" }}
             ></div>
-
           </div>
 
           <span className="progress-text">
             72% Completed
           </span>
-
         </div>
 
         <div className="continue-right">
-
           <div className="time-box">
             ⏱️
             <strong>10 min</strong>
@@ -152,54 +138,34 @@ export default function Dashboard() {
           >
             Continue
           </Link>
-
         </div>
-
       </div>
-
 
       {/* STATS */}
       <div className="stats-grid">
-
         {stats.map((item) => (
-
           <div
             className="stat-card"
             key={item.title}
           >
-
             <div className="stat-icon">
               {item.icon}
             </div>
 
             <div>
+              <h2>{item.value}</h2>
 
-              <h2>
-                {item.value}
-              </h2>
-
-              <p>
-                {item.title}
-              </p>
-
+              <p>{item.title}</p>
             </div>
-
           </div>
-
         ))}
-
       </div>
-
 
       {/* DASHBOARD GRID */}
       <div className="dashboard-grid">
-
-
         {/* RECENT DOCUMENTS */}
         <div className="card fade-up">
-
           <div className="card-header">
-
             <h3>
               📚 Recent Documents
             </h3>
@@ -207,159 +173,112 @@ export default function Dashboard() {
             <Link to="/library">
               View all →
             </Link>
-
           </div>
 
           <div className="recent-documents">
-
             {recentDocs.map((doc) => (
-
               <Link
                 key={doc.id}
                 to={`/document/${doc.id}`}
                 className="recent-document"
               >
-
                 <div className="recent-icon">
                   <FileText size={28} />
                 </div>
 
                 <div className="recent-content">
-
-                  <h4>
-                    {doc.title}
-                  </h4>
+                  <h4>{doc.title}</h4>
 
                   <p>
                     {doc.pages} pages • {doc.status}
                   </p>
 
                   <div className="mini-progress">
-
                     <div
                       className="mini-progress-fill"
                       style={{ width: "70%" }}
                     ></div>
-
                   </div>
-
                 </div>
-
               </Link>
-
             ))}
-
           </div>
-
         </div>
-
 
         {/* QUICK ACTIONS */}
         <div className="card quick-actions fade-up">
-
           <div className="card-header">
-
             <h3>
               ⚡ AI Quick Actions
             </h3>
-
-            <span>
-              Everything you need in one click
-            </span>
-
           </div>
 
           <div className="actions-grid">
-
             <Link
               to="/upload"
               className="action-card"
             >
-
               <div className="action-icon">
                 <Upload size={30} />
               </div>
 
-              <h4>
-                Upload PDF
-              </h4>
+              <h4>Upload PDF</h4>
 
               <p>
                 Analyze a new study document
               </p>
-
             </Link>
-
 
             <Link
               to="/quiz"
               className="action-card"
             >
-
               <div className="action-icon">
                 <Brain size={30} />
               </div>
 
-              <h4>
-                Generate Quiz
-              </h4>
+              <h4>Generate Quiz</h4>
 
               <p>
                 Create AI questions instantly
               </p>
-
             </Link>
-
 
             <Link
               to="/flashcards"
               className="action-card"
             >
-
               <div className="action-icon">
                 <Layers size={30} />
               </div>
 
-              <h4>
-                Flashcards
-              </h4>
+              <h4>Flashcards</h4>
 
               <p>
                 Memorize faster with AI
               </p>
-
             </Link>
-
 
             <Link
               to="/chat"
               className="action-card featured-ai"
             >
-
               <div className="action-icon">
                 <MessageSquare size={30} />
               </div>
 
-              <h4>
-                AI Tutor
-              </h4>
+              <h4>AI Tutor</h4>
 
               <p>
                 Chat with your personal tutor
               </p>
-
             </Link>
-
           </div>
-
         </div>
-
       </div>
 
-
-      {/* STUDY GOAL / AI RECOMMENDATION */}
+      {/* AI RECOMMENDATION */}
       <div className="card recommendation">
-
         <h3>
           🤖 AI Recommendation
         </h3>
@@ -369,28 +288,13 @@ export default function Dashboard() {
           Your networking progress is improving.
         </p>
 
-        <div className="study-info">
-
-          <span>
-            <Clock size={16} />
-            10 min daily goal
-          </span>
-
-          <span>
-            🔥 6 day streak
-          </span>
-
-        </div>
-
         <Link
           to="/flashcards/1"
           className="text-link"
         >
           Open flashcards →
         </Link>
-
       </div>
-
     </div>
   );
 }

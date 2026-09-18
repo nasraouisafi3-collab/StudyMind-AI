@@ -2891,10 +2891,9 @@ font-weight:600;
 
 .quiz-document-card .quiz-card-status {
   position: relative;
-
   z-index: 2;
-
   margin-bottom: 18px;
+  color: #94a3b8;
 }
 
 
@@ -8115,4 +8114,142 @@ html:not(.dark) .quiz-document-card .quiz-card-status {
     "Tahoma",
     "Arial",
     sans-serif;
+}
+
+
+/* =========================================================
+   DARK MODE — FLASHCARDS
+========================================================= */
+
+.dark .flashcard-progress,
+.dark .flashcard-header,
+.dark .flashcard-progress-info {
+  color: #f8fafc;
+}
+
+.dark .flashcard-progress {
+  background: #111827;
+  border-color: #334155;
+}
+
+.dark .flashcard-progress-top span {
+  color: #94a3b8;
+}
+
+.dark .flashcard-progress-top strong {
+  color: #f8fafc;
+}
+
+.dark .flashcard-header h1 {
+  color: #f8fafc;
+}
+
+.dark .flashcard-header p {
+  color: #94a3b8;
+}
+
+.dark .flashcard-progress-info span {
+  color: #94a3b8;
+}
+
+.dark .flashcard-progress-info strong {
+  color: #f8fafc;
+}
+
+/* Flashcard itself */
+
+.dark .flashcard-scene {
+  background: transparent;
+}
+
+.dark .flashcard-front {
+  background:
+    linear-gradient(145deg, #1e293b, #111827);
+  border-color: #334155;
+  color: #f8fafc;
+}
+
+.dark .flashcard-back {
+  background:
+    linear-gradient(145deg, #1e293b, #111827);
+  border-color: #334155;
+  color: #f8fafc;
+}
+
+.dark .flashcard-front h2,
+.dark .flashcard-back h2 {
+  color: #f8fafc;
+}
+
+.dark .flashcard-front p,
+.dark .flashcard-back p {
+  color: #94a3b8;
+}
+
+/* Buttons */
+
+.dark .dont-know {
+  background: #1e293b;
+  border-color: #334155;
+  color: #f8fafc;
+}
+
+.dark .know-btn {
+  color: white;
+}
+
+/* Completion screen */
+
+.dark .flashcard-complete-page {
+  background: #0f172a;
+}
+
+.dark .flashcard-complete {
+  background: #111827;
+  border-color: #334155;
+  color: #f8fafc;
+}
+
+.dark .completion-title {
+  color: #f8fafc;
+}
+
+.dark .flashcard-complete-message {
+  color: #94a3b8;
+}
+
+.dark .flashcard-stat strong {
+  color: #f8fafc;
+}
+
+.dark .flashcard-stat span {
+  color: #94a3b8;
+}
+
+
+
+.quiz-delete-btn {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #fecaca;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #ef4444;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.quiz-delete-btn:hover {
+  background: #ef4444;
+  color: #ffffff;
+  border-color: #ef4444;
+  transform: translateY(-2px);
 }

@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link, useParams } from "react-router-dom";
-import { Brain } from "lucide-react";
-
+import { Link, useNavigate, useParams } from "react-router-dom";
+import { Brain, Trash2 } from "lucide-react";
 
 /* =========================================================
    QUIZ PARSER
@@ -23,16 +22,12 @@ function parseQuiz(text) {
         .map((line) => line.trim())
         .filter(Boolean);
 
-
-      /* Question */
-
       const question = lines
-        .find((line) => line.startsWith("Question:"))
+        .find((line) =>
+          line.startsWith("Question:")
+        )
         ?.replace("Question:", "")
         .trim();
-
-
-      /* Options */
 
       const options = ["A)", "B)", "C)", "D)"]
         .map((prefix) =>
@@ -42,9 +37,6 @@ function parseQuiz(text) {
         )
         .filter(Boolean);
 
-
-      /* Correct answer */
-
       const answer = lines
         .find((line) =>
           line.startsWith("Correct answer:")
@@ -53,16 +45,14 @@ function parseQuiz(text) {
         .trim()
         .toUpperCase();
 
-
       const correctLetter = answer?.charAt(0);
 
-      const correct =
-        ["A", "B", "C", "D"].indexOf(
-          correctLetter
-        );
-
-
-      /* Reject malformed questions */
+      const correct = [
+        "A",
+        "B",
+        "C",
+        "D",
+      ].indexOf(correctLetter);
 
       if (!question) {
         return null;
@@ -76,7 +66,6 @@ function parseQuiz(text) {
         return null;
       }
 
-
       return {
         question,
         options,
@@ -85,50 +74,85 @@ function parseQuiz(text) {
     })
     .filter(Boolean);
 
-
   return parsedQuestions;
 }
-
 
 /* =========================================================
    COMPONENT
 ========================================================= */
 
 export default function Quiz() {
-
   const { id } = useParams();
-
+  const navigate = useNavigate();
 
   const [documents, setDocuments] = useState([]);
-
   const [document, setDocument] = useState(null);
-
   const [questions, setQuestions] = useState([]);
 
-
   const [screen, setScreen] = useState("intro");
-
   const [currentIndex, setCurrentIndex] = useState(0);
-
   const [selected, setSelected] = useState(null);
-
   const [score, setScore] = useState(0);
 
+  /* =======================================================
+     DELETE DOCUMENT
+  ======================================================= */
+
+  async function deleteDocument(documentId) {
+    const confirmed = window.confirm(
+      "Delete this document?\n\nThis will also remove its quiz and flashcards."
+    );
+
+    if (!confirmed) {
+      return;
+    }
+
+    try {
+      const response = await fetch(
+        `http://127.0.0.1:8000/library/${documentId}`,
+        {
+          method: "DELETE",
+        }
+      );
+
+      if (!response.ok) {
+        const errorData = await response
+          .json()
+          .catch(() => null);
+
+        throw new Error(
+          errorData?.detail ||
+            "Failed to delete document"
+        );
+      }
+
+      setDocuments((currentDocuments) =>
+        currentDocuments.filter(
+          (doc) => doc.id !== documentId
+        )
+      );
+
+      if (id === documentId) {
+        navigate("/quiz");
+      }
+    } catch (error) {
+      console.error("Delete error:", error);
+
+      window.alert(
+        error.message ||
+          "Failed to delete the document."
+      );
+    }
+  }
 
   /* =======================================================
      LOAD QUIZ / DOCUMENTS
   ======================================================= */
 
   useEffect(() => {
-
     async function load() {
-
       try {
-
-        /* Quiz selection page */
-
         if (!id) {
-
           const res = await fetch(
             "http://127.0.0.1:8000/library"
           );
@@ -136,16 +160,11 @@ export default function Quiz() {
           const docs = await res.json();
 
           setDocuments(
-            Array.isArray(docs)
-              ? docs
-              : []
+            Array.isArray(docs) ? docs : []
           );
 
           return;
         }
-
-
-        /* Specific quiz */
 
         const res = await fetch(
           `http://127.0.0.1:8000/library/${id}`
@@ -153,99 +172,72 @@ export default function Quiz() {
 
         const data = await res.json();
 
-        setDocument(data);
+        if (data?.error) {
+          navigate("/quiz");
+          return;
+        }
 
+        setDocument(data);
 
         let parsed = [];
 
-
-        if (
-          typeof data.quiz === "string"
-        ) {
-
-          parsed = parseQuiz(
-            data.quiz
-          );
-
-        } else if (
-          Array.isArray(data.quiz)
-        ) {
-
+        if (typeof data.quiz === "string") {
+          parsed = parseQuiz(data.quiz);
+        } else if (Array.isArray(data.quiz)) {
           parsed = data.quiz.filter(
             (question) =>
               question &&
               question.question &&
-              Array.isArray(
-                question.options
-              ) &&
+              Array.isArray(question.options) &&
               question.options.length === 4 &&
               typeof question.correct === "number"
           );
-
         }
 
-
         setQuestions(parsed);
-
-
       } catch (err) {
-
         console.error(
           "Quiz loading error:",
           err
         );
-
       }
-
     }
 
-
     load();
-
-  }, [id]);
-
+  }, [id, navigate]);
 
   /* =======================================================
      RESULT MESSAGE
   ======================================================= */
 
   const resultMessage = useMemo(() => {
-
     if (!questions.length) {
       return "";
     }
-
 
     const percent = Math.round(
       (score / questions.length) * 100
     );
 
-
     if (percent >= 80) {
       return "Excellent work! You're mastering this topic.";
     }
-
 
     if (percent >= 50) {
       return "Good effort! Review the missed questions and try again.";
     }
 
-
     return "Keep going — practice makes perfect.";
-
   }, [score, questions]);
-
 
   /* =======================================================
      QUIZ TITLE
   ======================================================= */
 
   function getDocumentTitle(doc) {
-
     if (!doc) {
       return "Untitled Document";
     }
-
 
     return (
       doc.title ||
@@ -255,107 +247,92 @@ export default function Quiz() {
       ) ||
       "Untitled Document"
     );
-
   }
 
-
   /* =======================================================
-     SIDEBAR / QUIZ SELECTION
+     QUIZ SELECTION
   ======================================================= */
 
   if (!id) {
-
     return (
-
       <div>
-
         <div className="page-title">
-
-          <h1>
-            Choose a Quiz
-          </h1>
+          <h1>Choose a Quiz</h1>
 
           <p>
             Select a document to test your knowledge.
           </p>
-
         </div>
 
-
         <div className="quiz-layout">
-
           {documents.map((doc) => (
-
-            <div key={doc.id} className="quiz-document-card">
-
+            <div
+              key={doc.id}
+              className="quiz-document-card"
+            >
               <h2>
                 {getDocumentTitle(doc)}
               </h2>
 
-
               <p className="quiz-card-status">
-
                 {doc.quiz
                   ? "Ready to test your knowledge"
                   : "Quiz not available"}
-
               </p>
 
-
-              <Link
-                className="primary-btn"
-                to={`/quiz/${doc.id}`}
+              <div
+                style={{
+                  display: "flex",
+                  gap: "10px",
+                  alignItems: "center",
+                }}
               >
-                Open Quiz
-              </Link>
+                <Link
+                  className="primary-btn"
+                  to={`/quiz/${doc.id}`}
+                >
+                  Open Quiz
+                </Link>
 
+                <button
+                  type="button"
+                  className="quiz-delete-btn"
+                  title="Delete document"
+                  aria-label="Delete document"
+                  onClick={() =>
+                    deleteDocument(doc.id)
+                  }
+                >
+                  <Trash2 size={18} />
+                </button>
+              </div>
             </div>
-
           ))}
-
         </div>
-
       </div>
-
     );
-
   }
-
 
   /* =======================================================
      LOADING
   ======================================================= */
 
   if (!document) {
-
     return (
-
       <div className="empty-state">
-
-        <h2>
-          Loading...
-        </h2>
-
+        <h2>Loading...</h2>
       </div>
-
     );
-
   }
-
 
   /* =======================================================
      EMPTY / INVALID QUIZ
   ======================================================= */
 
   if (!questions.length) {
-
     return (
-
       <div className="empty-state">
-
-        <h2>
-          No valid quiz found.
-        </h2>
+        <h2>No valid quiz found.</h2>
 
         <p>
           This document does not contain a valid quiz yet.
@@ -367,134 +344,91 @@ export default function Quiz() {
         >
           Back to Quizzes
         </Link>
-
       </div>
-
     );
-
   }
-
-
-  /* =======================================================
-     CURRENT QUESTION
-  ======================================================= */
 
   const currentQuestion =
     questions[currentIndex];
 
-
-  /* =======================================================
-     PROGRESS
-  ======================================================= */
-
   const progress =
     (
       (currentIndex +
-        (screen === "results" ? 1 : 0))
-      /
+        (screen === "results" ? 1 : 0)) /
       questions.length
     ) * 100;
-
 
   /* =======================================================
      START QUIZ
   ======================================================= */
 
   function startQuiz() {
-
     setScreen("playing");
-
     setCurrentIndex(0);
-
     setSelected(null);
-
     setScore(0);
-
   }
-
 
   /* =======================================================
      SUBMIT ANSWER
   ======================================================= */
 
   function submitAnswer() {
-
     if (selected === null) {
       return;
     }
-
 
     if (
       selected ===
       currentQuestion.correct
     ) {
-
       setScore(
         (currentScore) =>
           currentScore + 1
       );
-
     }
-
 
     if (
       currentIndex <
       questions.length - 1
     ) {
-
       setCurrentIndex(
         (index) => index + 1
       );
 
       setSelected(null);
-
     } else {
-
       setScreen("results");
-
     }
-
   }
-
 
   /* =======================================================
      INTRO
   ======================================================= */
 
   if (screen === "intro") {
-
     return (
-
       <div>
-
         <div className="page-title">
-
           <h1>
             AI Quiz Generator 🧠
           </h1>
-
         </div>
 
-
         <div className="quiz-intro card">
-
           <Brain size={42} />
-
 
           <span className="quiz-ai-badge">
             ✦ AI GENERATED
           </span>
 
-
           <h2>
             {getDocumentTitle(document)}
           </h2>
 
-
           <p>
             {questions.length} Questions
           </p>
-
 
           <button
             className="primary-btn"
@@ -502,53 +436,36 @@ export default function Quiz() {
           >
             Start Quiz
           </button>
-
         </div>
-
       </div>
-
     );
-
   }
-
 
   /* =======================================================
      RESULTS
   ======================================================= */
 
   if (screen === "results") {
-
     return (
-
       <div>
-
         <div className="quiz-results card">
-
           <div className="score-circle">
-
-            <strong>
-              {score}
-            </strong>
+            <strong>{score}</strong>
 
             <span>
               / {questions.length}
             </span>
-
           </div>
-
 
           <h2>
             {Math.round(
-              (score / questions.length) * 100
+              (score / questions.length) *
+                100
             )}
             %
           </h2>
 
-
-          <p>
-            {resultMessage}
-          </p>
-
+          <p>{resultMessage}</p>
 
           <button
             className="primary-btn"
@@ -557,48 +474,34 @@ export default function Quiz() {
             Retry
           </button>
 
-
           <Link
             className="secondary-btn"
             to="/quiz"
           >
             Back
           </Link>
-
         </div>
-
       </div>
-
     );
-
   }
-
 
   /* =======================================================
      PLAYING
   ======================================================= */
 
   return (
-
     <div>
-
       <div className="page-title">
-
         <h1>
           {getDocumentTitle(document)}
         </h1>
-
       </div>
 
-
       <div className="quiz-layout">
-
-        {/* QUESTION CARD */}
 
         <div className="card quiz-question-card">
 
           <div className="quiz-question-top">
-
             <span className="quiz-question-number">
               Question {currentIndex + 1}
             </span>
@@ -606,33 +509,23 @@ export default function Quiz() {
             <span className="quiz-question-total">
               {questions.length} Questions
             </span>
-
           </div>
-
 
           <div className="quiz-question-progress">
-
             <div
               style={{
-                width: `${progress}%`
+                width: `${progress}%`,
               }}
             />
-
           </div>
 
-
           <h2 className="quiz-question-title">
-
             {currentQuestion.question}
-
           </h2>
 
-
           <div className="quiz-options">
-
             {currentQuestion.options.map(
               (option, index) => (
-
                 <button
                   key={index}
                   className={`option ${
@@ -646,12 +539,9 @@ export default function Quiz() {
                 >
                   {option}
                 </button>
-
               )
             )}
-
           </div>
-
 
           <button
             className="primary-btn"
@@ -663,46 +553,30 @@ export default function Quiz() {
               ? "Finish Quiz"
               : "Next"}
           </button>
-
         </div>
 
-
-        {/* PROGRESS CARD */}
-
         <div className="card quiz-progress-card">
-
-          <h3>
-            Progress
-          </h3>
-
+          <h3>Progress</h3>
 
           <div className="progress">
-
             <div
               style={{
-                width: `${progress}%`
+                width: `${progress}%`,
               }}
             />
-
           </div>
-
 
           <p>
             Question {currentIndex + 1} of{" "}
             {questions.length}
           </p>
 
-
           <p>
             Score: {score}
           </p>
-
         </div>
 
       </div>
-
     </div>
-
   );
-
 }

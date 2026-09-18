@@ -1211,3 +1211,148 @@ box-shadow:
 .chat-title p::first-letter {
   color: #f97316;
 }
+
+
+
+/* =========================================================
+   DARK MODE — AI TUTOR
+========================================================= */
+
+.dark .chat-page-modern {
+  background: #0f172a;
+}
+
+.dark .chat-main {
+  background:
+    radial-gradient(
+      circle at 85% 10%,
+      rgba(249, 115, 22, 0.06),
+      transparent 28%
+    ),
+    #0f172a;
+}
+
+.dark .chat-sidebar {
+  background: #111827;
+  border-right-color: #334155;
+}
+
+.dark .chat-top {
+  background: rgba(17, 24, 39, 0.96);
+  border-bottom-color: #334155;
+}
+
+.dark .chat-header h2,
+.dark .chat-title h2 {
+  color: #f8fafc;
+}
+
+.dark .chat-title p {
+  color: #94a3b8;
+}
+
+.dark .sidebar-toggle {
+  background: #1e293b;
+  border-color: #334155;
+  color: #cbd5e1;
+}
+
+.dark .sidebar-toggle:hover {
+  background: #292524;
+  border-color: #7c2d12;
+  color: #fb923c;
+}
+
+.dark .conversation-btn {
+  color: #94a3b8;
+}
+
+.dark .conversation:hover {
+  background: rgba(249, 115, 22, 0.08);
+}
+
+.dark .conversation.active {
+  background: rgba(249, 115, 22, 0.12);
+}
+
+.dark .history-btn {
+  color: #94a3b8;
+}
+
+.dark .history-btn:hover {
+  background: #1e293b;
+  color: #f8fafc;
+}
+
+.dark .mode-switch {
+  background: #1e293b;
+  border-color: #334155;
+}
+
+.dark .mode-switch button {
+  color: #94a3b8;
+}
+
+.dark .mode-switch button:hover {
+  background: #334155;
+  color: #f8fafc;
+}
+
+.dark .messages {
+  background: transparent;
+}
+
+.dark .welcome-chat h1 {
+  color: #f8fafc;
+}
+
+.dark .welcome-chat p {
+  color: #94a3b8;
+}
+
+.dark .msg.ai .bubble {
+  background: #1e293b;
+  border-color: #334155;
+  color: #f8fafc;
+}
+
+.dark .bubble h1,
+.dark .bubble h2,
+.dark .bubble h3,
+.dark .bubble h4 {
+  color: #f8fafc;
+}
+
+.dark .bubble blockquote {
+  background: rgba(249, 115, 22, 0.08);
+  color: #cbd5e1;
+}
+
+.dark .chat-input-modern {
+  background: #111827;
+  border-top-color: #334155;
+}
+
+.dark .chat-input-modern input {
+  background: #1e293b;
+  border-color: #334155;
+  color: #f8fafc;
+}
+
+.dark .chat-input-modern input::placeholder {
+  color: #64748b;
+}
+
+.dark .chat-input-modern button {
+  background: #1e293b;
+  color: #cbd5e1;
+}
+
+.dark .chat-input-modern button:hover {
+  background: rgba(249, 115, 22, 0.12);
+  color: #fb923c;
+}
+
+.dark .delete-chat-btn {
+  color: #64748b;
+}

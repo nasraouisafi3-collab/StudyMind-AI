@@ -4,9 +4,7 @@
 
 .library-page {
   min-height: 100vh;
-
   padding: 36px;
-
   background:
     radial-gradient(
       circle at 92% 3%,
@@ -16,7 +14,6 @@
     #ffffff;
 }
 
-
 /* =========================================================
    HEADER
 ========================================================= */
@@ -25,27 +22,20 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-
   gap: 30px;
 }
-
 
 .library-title-row {
   display: flex;
   align-items: center;
-
   gap: 16px;
 }
-
 
 .library-title-accent {
   width: 5px;
   height: 48px;
-
   flex-shrink: 0;
-
   border-radius: 999px;
-
   background:
     linear-gradient(
       180deg,
@@ -54,31 +44,27 @@
     );
 }
 
-
 .library-title {
   margin: 0;
-
   color: #111827;
-
   font-size: 39px;
   font-weight: 850;
-
   line-height: 1.1;
-
   letter-spacing: -1px;
 }
 
-
 .library-subtitle {
   margin: 9px 0 0;
-
   color: #64748b;
-
   font-size: 15px;
-
   line-height: 1.6;
 }
 
+.library-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
 
 /* =========================================================
    UPLOAD BUTTON
@@ -86,34 +72,24 @@
 
 .library-upload-btn {
   display: inline-flex;
-
   align-items: center;
   justify-content: center;
-
   gap: 8px;
-
   padding: 12px 18px;
-
   border: none;
   border-radius: 14px;
-
   background:
     linear-gradient(
       135deg,
       #f97316,
       #ea580c
     );
-
   color: #ffffff;
-
   font-size: 14px;
   font-weight: 750;
-
   cursor: pointer;
-
   box-shadow:
     0 8px 20px rgba(249, 115, 22, 0.20);
-
   transition:
     transform 0.2s ease,
     box-shadow 0.2s ease;
@@ -121,11 +97,82 @@
 
 .library-upload-btn:hover {
   transform: translateY(-2px);
-
   box-shadow:
     0 12px 28px rgba(249, 115, 22, 0.30);
 }
 
+/* =========================================================
+   DELETE MODE BUTTON
+========================================================= */
+
+.library-delete-mode-btn,
+.library-cancel-btn,
+.library-confirm-delete-btn {
+  height: 45px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 16px;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 750;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.library-delete-mode-btn {
+  border: 1px solid #fecaca;
+  background: #ffffff;
+  color: #ef4444;
+}
+
+.library-delete-mode-btn:hover {
+  transform: translateY(-2px);
+  background: #fef2f2;
+  border-color: #fca5a5;
+  box-shadow:
+    0 8px 20px rgba(239, 68, 68, 0.12);
+}
+
+.library-cancel-btn {
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #475569;
+}
+
+.library-cancel-btn:hover {
+  transform: translateY(-2px);
+  background: #f8fafc;
+  border-color: #cbd5e1;
+}
+
+.library-confirm-delete-btn {
+  border: 1px solid #ef4444;
+  background: #ef4444;
+  color: #ffffff;
+  box-shadow:
+    0 8px 20px rgba(239, 68, 68, 0.18);
+}
+
+.library-confirm-delete-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: #dc2626;
+  border-color: #dc2626;
+  box-shadow:
+    0 12px 25px rgba(239, 68, 68, 0.24);
+}
+
+.library-confirm-delete-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
 
 /* =========================================================
    SEARCH / TOOLS
@@ -133,108 +180,88 @@
 
 .library-tools {
   display: flex;
-
   align-items: center;
-
   gap: 14px;
-
   margin-top: 30px;
 }
-
 
 .library-search-box {
   width: 520px;
   max-width: 100%;
-
   display: flex;
   align-items: center;
-
   gap: 11px;
-
   padding: 13px 17px;
-
   background: #ffffff;
-
   border: 1px solid #e2e8f0;
-
   border-radius: 16px;
-
   color: #94a3b8;
-
   box-shadow:
     0 8px 22px rgba(15, 23, 42, 0.055);
-
   transition:
     border-color 0.2s ease,
     box-shadow 0.2s ease,
     transform 0.2s ease;
 }
 
-
 .library-search-box:focus-within {
   border-color: #fb923c;
-
   box-shadow:
     0 0 0 4px rgba(249, 115, 22, 0.07),
     0 10px 25px rgba(15, 23, 42, 0.07);
-
   transform: translateY(-1px);
 }
 
-
 .library-search-box input {
   flex: 1;
-
   min-width: 0;
-
   border: none;
   outline: none;
-
   background: transparent;
-
   color: #111827;
-
   font-size: 15px;
 }
-
 
 .library-search-box input::placeholder {
   color: #94a3b8;
 }
 
-
 .clear-search {
   width: 26px;
   height: 26px;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   padding: 0;
-
   border: none;
   border-radius: 8px;
-
   background: #f1f5f9;
-
   color: #64748b;
-
   font-size: 18px;
-
   cursor: pointer;
 }
 
-
 .document-count {
   color: #94a3b8;
-
   font-size: 13px;
   font-weight: 650;
-
   white-space: nowrap;
 }
 
+/* =========================================================
+   SELECTION BAR
+========================================================= */
+
+.selection-bar {
+  margin-top: 18px;
+  padding: 11px 15px;
+  border-radius: 12px;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  color: #c2410c;
+  font-size: 13px;
+  font-weight: 700;
+}
 
 /* =========================================================
    DOCUMENT GRID
@@ -242,15 +269,11 @@
 
 .library-grid {
   margin-top: 32px;
-
   display: grid;
-
   grid-template-columns:
     repeat(auto-fill, minmax(290px, 1fr));
-
   gap: 24px;
 }
-
 
 /* =========================================================
    DOCUMENT CARD
@@ -258,76 +281,86 @@
 
 .document-card {
   position: relative;
-
   min-height: 292px;
-
   padding: 24px;
-
   overflow: hidden;
-
   border-radius: 26px;
-
   background:
     linear-gradient(
       145deg,
       #28364a 0%,
       #111827 78%
     );
-
   border:
     1px solid rgba(255, 255, 255, 0.08);
-
   box-shadow:
     0 15px 35px rgba(15, 23, 42, 0.18);
-
   transition:
     transform 0.28s ease,
     box-shadow 0.28s ease,
     border-color 0.28s ease;
 }
 
+.document-card:hover {
+  transform: translateY(-8px);
+  border-color:
+    rgba(249, 115, 22, 0.52);
+  box-shadow:
+    0 24px 50px rgba(15, 23, 42, 0.30),
+    0 0 30px rgba(249, 115, 22, 0.18),
+    0 0 65px rgba(249, 115, 22, 0.10);
+}
+
+/* Selection mode */
+
+.document-card.selection-active {
+  cursor: pointer;
+}
+
+.document-card.selection-active:hover {
+  transform: translateY(-5px);
+}
+
+.document-card.document-selected {
+  border-color: #f97316;
+  box-shadow:
+    0 20px 45px rgba(249, 115, 22, 0.20),
+    0 0 0 2px rgba(249, 115, 22, 0.18);
+}
 
 /* Orange ambient glow */
 
 .document-glow {
   position: absolute;
-
   width: 220px;
   height: 220px;
-
   top: -125px;
   right: -80px;
-
   border-radius: 50%;
-
   background:
     rgba(249, 115, 22, 0.12);
-
   filter: blur(55px);
-
   opacity: 0.65;
-
   pointer-events: none;
-
   transition:
     transform 0.35s ease,
     opacity 0.35s ease;
 }
 
+.document-card:hover .document-glow {
+  transform: scale(1.35);
+  opacity: 1;
+}
 
 /* Left orange identity line */
 
 .document-card::after {
   content: "";
-
   position: absolute;
-
   left: 0;
   top: 0;
-
   width: 4px;
   height: 100%;
-
   background:
     linear-gradient(
       180deg,
@@ -335,32 +368,54 @@
       #ea580c,
       transparent
     );
-
   opacity: 0.85;
 }
 
+/* =========================================================
+   SELECTION CHECK
+========================================================= */
 
-/* Hover */
+.document-select-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 10;
 
-.document-card:hover {
-  transform: translateY(-8px);
+  width: 28px;
+  height: 28px;
 
-  border-color:
-    rgba(249, 115, 22, 0.52);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
+  padding: 0;
+
+  border: 2px solid #cbd5e1;
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.96);
+  color: #ffffff;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.document-select-btn:hover {
+  transform: scale(1.06);
+  border-color: #fb923c;
+}
+
+.document-select-btn.selected {
+  background: #f97316;
+  border-color: #f97316;
   box-shadow:
-    0 24px 50px rgba(15, 23, 42, 0.30),
-    0 0 30px rgba(249, 115, 22, 0.18),
-    0 0 65px rgba(249, 115, 22, 0.10);
+    0 6px 15px rgba(249, 115, 22, 0.28);
 }
-
-
-.document-card:hover .document-glow {
-  transform: scale(1.35);
-
-  opacity: 1;
-}
-
 
 /* =========================================================
    DOCUMENT TOP
@@ -368,77 +423,55 @@
 
 .document-top {
   position: relative;
-
   z-index: 2;
-
   display: flex;
-
   align-items: center;
   justify-content: space-between;
 }
 
-
 .document-icon {
   width: 62px;
   height: 62px;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   border-radius: 18px;
-
   background:
     linear-gradient(
       135deg,
       #ffffff,
       #fff7ed
     );
-
   color: #f97316;
-
   border:
     1px solid rgba(249, 115, 22, 0.12);
-
   box-shadow:
     0 8px 18px rgba(0, 0, 0, 0.14);
-
   transition:
     transform 0.28s ease,
     box-shadow 0.28s ease;
 }
 
-
 .document-card:hover .document-icon {
   transform:
     translateY(-2px)
     rotate(-5deg);
-
   box-shadow:
     0 11px 25px rgba(249, 115, 22, 0.18);
 }
 
-
 .pdf-badge {
   padding: 6px 11px;
-
   border-radius: 10px;
-
   background:
     rgba(249, 115, 22, 0.13);
-
   color: #fdba74;
-
   border:
     1px solid rgba(249, 115, 22, 0.24);
-
   font-size: 10px;
-
   font-weight: 850;
-
   letter-spacing: 1px;
 }
-
 
 /* =========================================================
    DOCUMENT NAME
@@ -446,84 +479,54 @@
 
 .document-info {
   position: relative;
-
   z-index: 2;
-
   margin-top: 22px;
 }
 
-
 .document-kicker {
   display: block;
-
   margin-bottom: 7px;
-
   color: #fb923c;
-
   font-size: 10px;
-
   font-weight: 850;
-
   letter-spacing: 1.6px;
 }
 
-
 .document-title {
   margin: 0;
-
-  color: #ffffff;
-
+  color: #111827;
   font-size: 23px;
-
   font-weight: 850;
-
   line-height: 1.28;
-
   letter-spacing: -0.45px;
 
   display: -webkit-box;
-
   -webkit-line-clamp: 2;
-
   -webkit-box-orient: vertical;
 
   overflow: hidden;
-
   min-height: 59px;
 }
 
-
 .document-status {
   display: flex;
-
   align-items: center;
-
   gap: 7px;
-
   margin-top: 9px;
-
   color: #94a3b8;
-
   font-size: 12px;
-
   font-weight: 550;
 }
-
 
 .status-dot {
   width: 6px;
   height: 6px;
-
   flex-shrink: 0;
-
   border-radius: 50%;
-
   background: #f97316;
-
   box-shadow:
     0 0 8px rgba(249, 115, 22, 0.65);
 }
-
 
 /* =========================================================
    ACTION BUTTONS
@@ -531,33 +534,27 @@
 
 .document-actions {
   position: relative;
-
-  z-index: 2;
+  z-index: 5;
 
   display: flex;
-
   align-items: center;
 
-  gap: 9px;
-
+  gap: 8px;
   margin-top: 21px;
+  width: 100%;
 }
-
 
 .library-btn {
   height: 40px;
 
   display: flex;
-
   align-items: center;
   justify-content: center;
 
   border: 1px solid transparent;
-
   border-radius: 12px;
 
   background: #ffffff;
-
   color: #111827;
 
   cursor: pointer;
@@ -573,56 +570,38 @@
     box-shadow 0.2s ease;
 }
 
-
 .library-btn:hover {
   transform: translateY(-3px);
-
   background: #f97316;
-
   color: #ffffff;
-
   border-color: #f97316;
 
   box-shadow:
     0 10px 24px rgba(249, 115, 22, 0.32);
 }
 
-
 .library-btn svg {
-  color: #111827;
-
-  transition:
-    color 0.2s ease,
-    transform 0.2s ease;
-}
-
-
-.library-btn:hover svg {
-  color: #ffffff;
-
-  transform: scale(1.1);
-}
-
-
-.open-btn {
-  flex: 1;
-
-  gap: 6px;
-
-  padding: 0 15px;
-
-  font-size: 13px;
-
-  font-weight: 750;
-}
-
-
-.tool-btn {
-  width: 40px;
-
+  width: 18px;
+  height: 18px;
   flex-shrink: 0;
 }
 
+.open-btn {
+  flex: 1;
+  min-width: 0;
+  gap: 5px;
+  padding: 0 10px;
+  font-size: 12px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.tool-btn {
+  width: 40px;
+  min-width: 40px;
+  flex: 0 0 40px;
+  padding: 0;
+}
 
 /* =========================================================
    EMPTY STATE
@@ -630,9 +609,7 @@
 
 .empty-library {
   margin-top: 50px;
-
   padding: 55px 24px;
-
   text-align: center;
 
   border:
@@ -650,11 +627,9 @@
   color: #64748b;
 }
 
-
 .empty-library-icon {
   width: 76px;
   height: 76px;
-
   margin: 0 auto 18px;
 
   display: flex;
@@ -664,79 +639,66 @@
   border-radius: 22px;
 
   background: #fff4ec;
-
   color: #f97316;
 }
 
-
 .empty-library h2 {
   margin: 0;
-
   color: #111827;
-
   font-size: 22px;
 }
 
-
 .empty-library p {
   max-width: 480px;
-
   margin: 10px auto 20px;
-
   font-size: 14px;
-
   line-height: 1.65;
 }
 
-
 .empty-upload-btn {
   display: inline-flex;
-
   align-items: center;
-
   gap: 7px;
 
   padding: 11px 17px;
 
   border: none;
-
   border-radius: 12px;
 
   background: #f97316;
-
   color: #ffffff;
 
   font-weight: 700;
-
   cursor: pointer;
 }
-
 
 /* =========================================================
    RESPONSIVE
 ========================================================= */
 
 @media (max-width: 800px) {
-
   .library-page {
     padding: 28px 20px;
   }
 
   .library-header {
     align-items: flex-start;
-
     flex-direction: column;
   }
 
-  .library-upload-btn {
+  .library-header-actions {
     width: 100%;
   }
 
+  .library-upload-btn,
+  .library-delete-mode-btn,
+  .library-cancel-btn,
+  .library-confirm-delete-btn {
+    flex: 1;
+  }
 }
 
-
 @media (max-width: 560px) {
-
   .library-title {
     font-size: 31px;
   }
@@ -747,7 +709,6 @@
 
   .library-tools {
     align-items: stretch;
-
     flex-direction: column;
   }
 
@@ -763,19 +724,432 @@
     font-size: 21px;
   }
 
-}
+  .document-actions {
+    gap: 6px;
+  }
 
+  .open-btn {
+    padding: 0 8px;
+    font-size: 11px;
+  }
+
+  .tool-btn {
+    width: 36px;
+    min-width: 36px;
+    flex-basis: 36px;
+  }
+}
 
 /* =========================================================
    REDUCED MOTION
 ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
-
   .library-page *,
   .library-page *::before,
   .library-page *::after {
     transition: none !important;
   }
+}
 
+/* =========================================================
+   DARK MODE — PRESERVED FOR V2
+========================================================= */
+
+.dark .library-page {
+  background:
+    radial-gradient(
+      circle at 92% 3%,
+      rgba(249, 115, 22, 0.06),
+      transparent 25%
+    ),
+    #0f172a;
+}
+
+.dark .library-title {
+  color: #f8fafc;
+}
+
+.dark .library-subtitle {
+  color: #94a3b8;
+}
+
+.dark .library-search-box {
+  background: #1e293b;
+  border-color: #334155;
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, 0.2);
+}
+
+.dark .library-search-box input {
+  color: #f8fafc;
+}
+
+.dark .library-search-box input::placeholder {
+  color: #64748b;
+}
+
+.dark .clear-search {
+  background: #334155;
+  color: #cbd5e1;
+}
+
+.dark .empty-library {
+  background:
+    linear-gradient(
+      180deg,
+      #1e293b,
+      #0f172a
+    );
+  border-color: #7c2d12;
+  color: #94a3b8;
+}
+
+.dark .empty-library h2 {
+  color: #f8fafc;
+}
+
+.dark .empty-library-icon {
+  background: rgba(249, 115, 22, 0.12);
+}
+
+.dark .library-btn {
+  background: #1e293b;
+  color: #f8fafc;
+  border-color: #334155;
+}
+
+.dark .library-btn svg {
+  color: #f8fafc;
+}
+
+
+
+/* =========================================================
+   LIBRARY DELETE / SELECTION MODE
+========================================================= */
+
+.library-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.library-delete-icon-btn {
+  width: 45px;
+  height: 45px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+
+  border: 1px solid #fecaca;
+  border-radius: 14px;
+
+  background: #ffffff;
+  color: #ef4444;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.library-delete-icon-btn:hover {
+  transform: translateY(-2px);
+  background: #fef2f2;
+  border-color: #fca5a5;
+
+  box-shadow:
+    0 8px 20px rgba(239, 68, 68, 0.12);
+}
+
+.library-selection-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.library-cancel-btn,
+.library-confirm-delete-btn {
+  height: 45px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 0 16px;
+
+  border-radius: 14px;
+
+  font-size: 14px;
+  font-weight: 750;
+
+  cursor: pointer;
+}
+
+.library-cancel-btn {
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #475569;
+}
+
+.library-cancel-btn:hover {
+  background: #f8fafc;
+}
+
+.library-confirm-delete-btn {
+  border: 1px solid #ef4444;
+  background: #ef4444;
+  color: #ffffff;
+
+  box-shadow:
+    0 8px 18px rgba(239, 68, 68, 0.18);
+}
+
+.library-confirm-delete-btn:hover:not(:disabled) {
+  background: #dc2626;
+  border-color: #dc2626;
+}
+
+.library-confirm-delete-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Selection state */
+
+.document-card.selection-active {
+  cursor: pointer;
+}
+
+.document-card.document-selected {
+  border-color: #f97316;
+
+  box-shadow:
+    0 0 0 2px rgba(249, 115, 22, 0.18),
+    0 20px 45px rgba(249, 115, 22, 0.18);
+}
+
+.document-select-btn {
+  position: absolute;
+
+  top: 16px;
+  right: 16px;
+
+  z-index: 20;
+
+  width: 28px;
+  height: 28px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+
+  border: 2px solid #cbd5e1;
+  border-radius: 50%;
+
+  background: #ffffff;
+  color: #ffffff;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.document-select-btn:hover {
+  transform: scale(1.08);
+  border-color: #fb923c;
+}
+
+.document-select-btn.selected {
+  background: #f97316;
+  border-color: #f97316;
+
+  box-shadow:
+    0 5px 14px rgba(249, 115, 22, 0.25);
+}
+
+@media (max-width: 800px) {
+  .library-header-actions,
+  .library-selection-actions {
+    width: 100%;
+  }
+
+  .library-delete-icon-btn,
+  .library-cancel-btn,
+  .library-confirm-delete-btn {
+    flex: 1;
+  }
+}
+
+
+
+/* =========================================================
+   DELETE CONFIRMATION MODAL
+========================================================= */
+
+.delete-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  background: rgba(15, 23, 42, 0.42);
+  backdrop-filter: blur(8px);
+
+  animation: deleteModalFadeIn 0.2s ease;
+}
+
+.delete-modal {
+  width: min(420px, 100%);
+  padding: 30px;
+
+  border: 1px solid #e5e7eb;
+  border-radius: 24px;
+
+  background: #ffffff;
+
+  text-align: center;
+
+  box-shadow:
+    0 25px 70px rgba(15, 23, 42, 0.22);
+
+  animation: deleteModalScaleIn 0.22s ease;
+}
+
+.delete-modal-icon {
+  width: 58px;
+  height: 58px;
+
+  margin: 0 auto 18px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 18px;
+
+  background: #fef2f2;
+  color: #ef4444;
+}
+
+.delete-modal h2 {
+  margin: 0;
+
+  color: #111827;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.delete-modal p {
+  margin: 10px 0 24px;
+
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.delete-modal p strong {
+  color: #334155;
+  font-weight: 750;
+}
+
+.delete-modal-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.delete-modal-cancel,
+.delete-modal-confirm {
+  flex: 1;
+
+  height: 44px;
+
+  border-radius: 12px;
+
+  font-size: 14px;
+  font-weight: 750;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.delete-modal-cancel {
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #475569;
+}
+
+.delete-modal-cancel:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: #f8fafc;
+}
+
+.delete-modal-confirm {
+  border: none;
+  background: #ef4444;
+  color: #ffffff;
+
+  box-shadow:
+    0 8px 18px rgba(239, 68, 68, 0.18);
+}
+
+.delete-modal-confirm:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: #dc2626;
+
+  box-shadow:
+    0 12px 24px rgba(239, 68, 68, 0.24);
+}
+
+.delete-modal-cancel:disabled,
+.delete-modal-confirm:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+@keyframes deleteModalFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes deleteModalScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
 }
